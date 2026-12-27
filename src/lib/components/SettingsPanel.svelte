@@ -12,7 +12,7 @@
   import { checkUpdate, installUpdate, relaunchApp, openReleasePage, type UpdateInfo } from "$lib/bindings/update";
 
   type Tab = "general" | "video" | "audio" | "subtitles" | "shortcuts" | "about";
-  type Dialog = null | "language" | "speed" | "font" | "audioLang" | "subLang" | "subEncoding";
+  type Dialog = null | "language" | "speed" | "font" | "audioLang" | "subLang" | "subEncoding" | "wheelAction";
 
   let { visible = $bindable(false) }: { visible: boolean } = $props();
   let tab = $state<Tab>("general");
@@ -358,6 +358,33 @@
               <span class="vayou-switch" class:on={settings.rememberSelections}></span>
             {/snippet}
           </SettingRow>
+
+          <div class="h-px bg-white/[0.06] mx-4 my-2"></div>
+
+          <SettingRow
+            icon={ICONS.tune}
+            title={t().wheelAction}
+            value={settings.wheelAction === "frames" ? t().wheelFrames : t().volume}
+            onclick={() => (dialog = "wheelAction")}
+          >
+            {#snippet trailing()}
+              <svg class="w-4 h-4 text-white/30" fill="currentColor" viewBox="0 0 24 24">{@html ICONS.chevronRight}</svg>
+            {/snippet}
+          </SettingRow>
+
+          {#if settings.wheelAction === "frames"}
+            <SettingRow icon={ICONS.movie} title={t().frameJumpSize} value={String(settings.wheelFrameJump)}>
+              {#snippet below()}
+                <input
+                  type="range" min="1" max="30" step="1"
+                  value={settings.wheelFrameJump}
+                  oninput={(e) => { settings.wheelFrameJump = Number((e.target as HTMLInputElement).value); settings.save(); }}
+                  class="s-range w-full"
+                  style="--val: {((settings.wheelFrameJump - 1) / 29) * 100}%"
+                />
+              {/snippet}
+            </SettingRow>
+          {/if}
 
         {:else if tab === "video"}
           {@render sectionHeader(t().color, resetVideo)}
@@ -771,6 +798,17 @@
       options={subEncodingOptions}
       selected={settings.subtitleEncoding}
       onselect={setSubEncoding}
+      onclose={() => (dialog = null)}
+    />
+  {:else if dialog === "wheelAction"}
+    <OptionsDialog
+      title={t().wheelAction}
+      options={[
+        { value: "volume", label: t().volume },
+        { value: "frames", label: t().wheelFrames },
+      ]}
+      selected={settings.wheelAction}
+      onselect={(v) => { settings.wheelAction = v === "frames" ? "frames" : "volume"; settings.save(); }}
       onclose={() => (dialog = null)}
     />
   {/if}

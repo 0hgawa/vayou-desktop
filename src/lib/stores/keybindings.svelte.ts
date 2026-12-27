@@ -35,6 +35,7 @@ const ACTIONS: KeyAction[] = [
   { id: "openFile", i18nKey: "openFile", category: "navigation" },
   { id: "openUrl", i18nKey: "openUrl", category: "navigation" },
   { id: "mediaInfo", i18nKey: "mediaInfo", category: "navigation" },
+  { id: "togglePlaylist", i18nKey: "togglePlaylist", category: "navigation" },
 ];
 
 const DEFAULTS: Record<string, string> = {
@@ -61,6 +62,7 @@ const DEFAULTS: Record<string, string> = {
   openFile: "Ctrl+o",
   openUrl: "Ctrl+u",
   mediaInfo: "i",
+  togglePlaylist: "Shift+P",
 };
 
 /**

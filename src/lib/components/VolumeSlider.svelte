@@ -95,7 +95,7 @@
       aria-valuemax={maxVol}
       aria-valuenow={shownVol}
       aria-valuetext="{shownVol}%"
-      onmousedown={(e) => { dragging = true; handleVolume(e); }}
+      onmousedown={(e) => { if (e.button !== 0) return; dragging = true; handleVolume(e); }}
       onkeydown={onKeyDown}
     >
       <!-- Visible thin track -->

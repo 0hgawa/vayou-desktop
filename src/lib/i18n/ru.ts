@@ -17,6 +17,7 @@ export default {
   screenshot: "Снимок экрана",
   screenshotSaved: "Снимок экрана сохранён",
   mediaInfo: "Сведения о медиа",
+  togglePlaylist: "Показать / Скрыть плейлист",
   settings: "Настройки",
   alwaysOnTop: "Поверх всех окон",
   sleepTimer: "Таймер сна",
@@ -100,6 +101,9 @@ export default {
   equalizer: "Эквалайзер",
   applyEmbeddedStyles: "Применять встроенные стили",
   restoreDefaults: "Сбросить настройки",
+  wheelAction: "Колесо мыши",
+  wheelFrames: "Переход по кадрам",
+  frameJumpSize: "Размер перехода",
 
   // VideoControls
   previous: "Предыдущий",

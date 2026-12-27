@@ -17,6 +17,7 @@ export default {
   screenshot: "Bildschirmfoto",
   screenshotSaved: "Bildschirmfoto gespeichert",
   mediaInfo: "Medieninfo",
+  togglePlaylist: "Wiedergabeliste ein-/ausblenden",
   settings: "Einstellungen",
   alwaysOnTop: "Immer im Vordergrund",
   sleepTimer: "Sleep-Timer",
@@ -100,6 +101,9 @@ export default {
   equalizer: "Equalizer",
   applyEmbeddedStyles: "Eingebettete Stile anwenden",
   restoreDefaults: "Standardwerte Wiederherstellen",
+  wheelAction: "Mausrad",
+  wheelFrames: "Bildsprung",
+  frameJumpSize: "Sprungweite",
 
   // VideoControls
   previous: "Vorheriges",

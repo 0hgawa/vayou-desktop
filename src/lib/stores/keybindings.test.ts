@@ -25,6 +25,8 @@ describe("resolve", () => {
     expect(kb.resolve(press("ArrowRight"))).toBe("seekForward");
     expect(kb.resolve(press("ArrowRight", { shift: true }))).toBe("seekForwardLong");
     expect(kb.resolve(press("o", { ctrl: true }))).toBe("openFile");
+    expect(kb.resolve(press("p"))).toBe("prevFile");
+    expect(kb.resolve(press("p", { shift: true }))).toBe("togglePlaylist");
   });
 
   it("returns undefined for a key nothing is bound to", () => {

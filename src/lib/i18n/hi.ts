@@ -17,6 +17,7 @@ export default {
   screenshot: "स्क्रीनशॉट",
   screenshotSaved: "स्क्रीनशॉट सहेजा गया",
   mediaInfo: "मीडिया जानकारी",
+  togglePlaylist: "प्लेलिस्ट दिखाएँ / छिपाएँ",
   settings: "सेटिंग्स",
   alwaysOnTop: "हमेशा ऊपर",
   sleepTimer: "स्लीप टाइमर",
@@ -100,6 +101,9 @@ export default {
   equalizer: "इक्वलाइज़र",
   applyEmbeddedStyles: "एम्बेडेड स्टाइल लागू करें",
   restoreDefaults: "डिफ़ॉल्ट पुनर्स्थापित करें",
+  wheelAction: "माउस व्हील",
+  wheelFrames: "फ़्रेम जंप",
+  frameJumpSize: "जंप आकार",
 
   // VideoControls
   previous: "पिछला",

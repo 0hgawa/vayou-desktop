@@ -13,8 +13,9 @@
   import { ICONS } from "$lib/icons";
   import { abLoop } from "$lib/stores/abLoop.svelte";
   import { formatTime } from "$lib/utils/format-time";
+  import { keybindings, KeybindingsStore } from "$lib/stores/keybindings.svelte";
 
-  let { visible = true, settingsOpen = $bindable(false) }: { visible?: boolean; settingsOpen?: boolean } = $props();
+  let { visible = true, settingsOpen = $bindable(false), playlistOpen = $bindable(false) }: { visible?: boolean; settingsOpen?: boolean; playlistOpen?: boolean } = $props();
   let showRemaining = $state(false);
 
   const timeDisplay = $derived.by(() => {
@@ -32,6 +33,11 @@
   let playlistPanelVisible = $state(false);
   let settingsPanelVisible = $state(false);
   $effect(() => { if (settingsOpen) { closeAll(); settingsPanelVisible = true; settingsOpen = false; } });
+  $effect(() => {
+    if (!playlistOpen) return;
+    togglePanel("playlist");
+    playlistOpen = false;
+  });
   let speedDropOpen = $state(false);
   let speedBtnEl = $state<HTMLButtonElement | null>(null);
 
@@ -149,7 +155,7 @@
       </button>
 
       <!-- Playlist -->
-      <button onclick={() => togglePanel("playlist")} class="ctrl-btn w-9 h-9" class:is-accent={playlistPanelVisible} title="{t().playlist}">
+      <button onclick={() => togglePanel("playlist")} class="ctrl-btn w-9 h-9" class:is-accent={playlistPanelVisible} title="{t().playlist} ({KeybindingsStore.keyLabel(keybindings.getKey('togglePlaylist'))})">
         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
           <path d="M3 10h11v2H3zm0-4h11v2H3zm0 8h7v2H3zm13-1v8l6-4z" />
         </svg>

@@ -33,11 +33,19 @@ pub struct PlayerSettings {
     pub equalizer_enabled: bool,
     #[serde(default)]
     pub keybindings: std::collections::HashMap<String, String>,
+    #[serde(default = "default_wheel_action")]
+    pub wheel_action: String,
+    #[serde(default = "default_wheel_frame_jump")]
+    pub wheel_frame_jump: u32,
 }
 
 const fn default_true() -> bool { true }
 
 fn default_translate_lang() -> String { "off".into() }
+
+fn default_wheel_action() -> String { "volume".into() }
+
+const fn default_wheel_frame_jump() -> u32 { 1 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SubtitleStyleSettings {
@@ -103,6 +111,8 @@ impl Default for PlayerSettings {
             subtitle_encoding: String::new(),
             equalizer_enabled: false,
             keybindings: std::collections::HashMap::new(),
+            wheel_action: default_wheel_action(),
+            wheel_frame_jump: default_wheel_frame_jump(),
         }
     }
 }
@@ -227,5 +237,15 @@ mod tests {
         assert_eq!(s.get_saved_position("a"), Some(42.0));
         // An unknown file has no saved position.
         assert_eq!(s.get_saved_position("missing"), None);
+    }
+
+    #[test]
+    fn missing_wheel_fields_keep_the_volume_default() {
+        let s: PlayerSettings = serde_json::from_str(
+            r#"{"volume":100.0,"speed":1.0,"remember_position":true,"auto_play":true}"#,
+        )
+        .unwrap();
+        assert_eq!(s.wheel_action, "volume");
+        assert_eq!(s.wheel_frame_jump, 1);
     }
 }
