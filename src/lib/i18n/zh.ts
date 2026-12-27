@@ -17,6 +17,7 @@ export default {
   screenshot: "截图",
   screenshotSaved: "截图已保存",
   mediaInfo: "媒体信息",
+  togglePlaylist: "显示 / 隐藏播放列表",
   settings: "设置",
   alwaysOnTop: "置顶",
   sleepTimer: "睡眠定时器",
@@ -100,6 +101,9 @@ export default {
   equalizer: "均衡器",
   applyEmbeddedStyles: "应用嵌入样式",
   restoreDefaults: "恢复默认",
+  wheelAction: "鼠标滚轮",
+  wheelFrames: "跳帧",
+  frameJumpSize: "跳跃幅度",
 
   // VideoControls
   previous: "上一个",

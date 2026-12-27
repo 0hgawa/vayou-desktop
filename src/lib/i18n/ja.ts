@@ -17,6 +17,7 @@ export default {
   screenshot: "スクリーンショット",
   screenshotSaved: "スクリーンショットを保存しました",
   mediaInfo: "メディア情報",
+  togglePlaylist: "プレイリストの表示切替",
   settings: "設定",
   alwaysOnTop: "常に最前面",
   sleepTimer: "スリープタイマー",
@@ -100,6 +101,9 @@ export default {
   equalizer: "イコライザー",
   applyEmbeddedStyles: "埋め込みスタイルを適用",
   restoreDefaults: "初期値に戻す",
+  wheelAction: "マウスホイール",
+  wheelFrames: "コマ送りジャンプ",
+  frameJumpSize: "ジャンプ幅",
 
   // VideoControls
   previous: "前へ",

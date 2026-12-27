@@ -17,6 +17,7 @@ export default {
   screenshot: "Captura de Tela",
   screenshotSaved: "Captura salva",
   mediaInfo: "Info da Mídia",
+  togglePlaylist: "Mostrar / Ocultar Lista",
   settings: "Configurações",
   alwaysOnTop: "Sempre no Topo",
   sleepTimer: "Temporizador",
@@ -100,6 +101,9 @@ export default {
   equalizer: "Equalizador",
   applyEmbeddedStyles: "Aplicar Estilos Embarcados",
   restoreDefaults: "Restaurar Padrões",
+  wheelAction: "Roda do Mouse",
+  wheelFrames: "Salto de Quadros",
+  frameJumpSize: "Tamanho do Salto",
 
   // VideoControls
   previous: "Anterior",

@@ -7,7 +7,7 @@
   import { t } from "$lib/i18n/index.svelte";
   import {
     initPlayer, openFile, togglePause, seekRelative, setVolume, setSpeed, getPlaybackState,
-    screenshot, frameStep, frameBackStep,
+    screenshot, frameStep, frameBackStep, frameStepN,
   } from "$lib/bindings/playback";
   import { setAspectRatio, getAspectRatio, setVideoZoom, setVideoPan, getVideoZoomPan, resetVideoZoomPan } from "$lib/bindings/video";
   import { toggleFullscreen } from "$lib/bindings/window";
@@ -31,6 +31,8 @@
   let ctxY = $state(0);
   let infoPanel = $state(false);
   let settingsOpen = $state(false);
+  let playlistOpen = $state(false);
+  let wheelFrameAcc = 0;
 
   function openPanel(name: string) {
     if (name === "info") infoPanel = true;
@@ -222,6 +224,7 @@
     openFile: () => handleOpenFile(),
     openUrl: () => handleOpenUrl(),
     mediaInfo: () => openPanel("info"),
+    togglePlaylist: () => { playlistOpen = true; },
   };
 
   function handleKeyDown(e: KeyboardEvent) {
@@ -284,9 +287,71 @@
     if (el.closest(".controls-overlay") || el.closest("[data-panel]")) return;
     toggleFullscreen();
   }
+
+  /** Pixel-mode wheels report ~100 per notch; precision pads send many small
+   * deltas. Accumulate so one physical notch is one frame jump. Line/page
+   * mode already arrives as whole notches. */
+  function takeWheelNotches(e: WheelEvent): number {
+    if (e.deltaMode !== WheelEvent.DOM_DELTA_PIXEL) {
+      return Math.sign(e.deltaY);
+    }
+    // A physical notch is typically ±100 or ±120. Treat those as one step so
+    // leftover pixels cannot accumulate into an extra jump a few notches later.
+    if (Math.abs(e.deltaY) >= 50) {
+      wheelFrameAcc = 0;
+      return Math.sign(e.deltaY);
+    }
+    if (wheelFrameAcc !== 0 && e.deltaY !== 0 && Math.sign(wheelFrameAcc) !== Math.sign(e.deltaY)) {
+      wheelFrameAcc = 0;
+    }
+    wheelFrameAcc += e.deltaY;
+    const notch = 100;
+    let n = 0;
+    while (wheelFrameAcc >= notch) { n += 1; wheelFrameAcc -= notch; }
+    while (wheelFrameAcc <= -notch) { n -= 1; wheelFrameAcc += notch; }
+    return n;
+  }
+
+  function handleWheel(e: WheelEvent) {
+    if ((e.target as HTMLElement).closest("[data-panel]")) return;
+    e.preventDefault();
+    if (settings.wheelAction === "frames") {
+      if (player.duration <= 0) return;
+      const notches = takeWheelNotches(e);
+      if (notches === 0) return;
+      // Wheel up (negative deltaY) advances, matching the previous volume-up direction.
+      frameStepN(-notches * settings.wheelFrameJump).catch(() => {});
+      return;
+    }
+    const max = settings.volumeBoost ? 200 : 100;
+    player.volume = Math.min(max, Math.max(0, player.volume + (e.deltaY < 0 ? 5 : -5)));
+    setVolume(player.volume);
+    player.pulseVolumeOsd();
+  }
+
+  function isSideButton(button: number): boolean {
+    return button === 3 || button === 4;
+  }
+
+  function handleSideButtonDown(e: MouseEvent) {
+    if (!isSideButton(e.button)) return;
+    e.preventDefault();
+    if ((e.target as HTMLElement | null)?.closest?.("[data-panel]")) return;
+    if (e.button === 3) playlistPrev().catch(() => {});
+    else playlistNext().catch(() => {});
+  }
+
+  function handleSideButtonGuard(e: MouseEvent) {
+    if (isSideButton(e.button)) e.preventDefault();
+  }
 </script>
 
-<svelte:window onkeydown={handleKeyDown} />
+<svelte:window
+  onkeydown={handleKeyDown}
+  onmousedown={handleSideButtonDown}
+  onmouseup={handleSideButtonGuard}
+  onauxclick={handleSideButtonGuard}
+/>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
@@ -297,7 +362,7 @@
   onmouseenter={handleMouseEnter}
   ondblclick={handleDoubleClick}
   oncontextmenu={handleContextMenu}
-  onwheel={(e) => { if ((e.target as HTMLElement).closest("[data-panel]")) return; e.preventDefault(); const max = settings.volumeBoost ? 200 : 100; player.volume = Math.min(max, Math.max(0, player.volume + (e.deltaY < 0 ? 5 : -5))); setVolume(player.volume); player.pulseVolumeOsd(); }}
+  onwheel={handleWheel}
 >
   {#if dragOver}
     <div class="absolute inset-0 z-90 flex items-center justify-center bg-black/60 border-2 border-dashed border-white/30 pointer-events-none">
@@ -318,7 +383,7 @@
   {/if}
 
   <TitleBar visible={player.controlsVisible} menuOpen={ctxShow} onmenu={(mx, my) => { if (mx < 0) { ctxShow = false; } else { ctxX = mx; ctxY = my; ctxShow = true; } }} />
-  <VideoControls visible={player.controlsVisible} bind:settingsOpen />
+  <VideoControls visible={player.controlsVisible} bind:settingsOpen bind:playlistOpen />
 
   <ContextMenu
     show={ctxShow}

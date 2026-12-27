@@ -206,6 +206,12 @@ pub async fn frame_back_step(state: State<'_, MpvState>) -> Result<(), AppError>
 }
 
 #[tauri::command]
+pub async fn frame_step_n(count: i32, state: State<'_, MpvState>) -> Result<(), AppError> {
+    PlaybackService::frame_step_n(state.get()?, count)?;
+    Ok(())
+}
+
+#[tauri::command]
 pub async fn cycle_ab_loop(
     state: State<'_, MpvState>,
 ) -> Result<crate::services::playback::AbLoopState, AppError> {

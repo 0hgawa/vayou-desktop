@@ -17,6 +17,7 @@ export default {
   screenshot: "스크린샷",
   screenshotSaved: "스크린샷이 저장되었습니다",
   mediaInfo: "미디어 정보",
+  togglePlaylist: "재생목록 표시/숨기기",
   settings: "설정",
   alwaysOnTop: "항상 위에",
   sleepTimer: "취침 타이머",
@@ -100,6 +101,9 @@ export default {
   equalizer: "이퀄라이저",
   applyEmbeddedStyles: "내장 스타일 적용",
   restoreDefaults: "기본값 복원",
+  wheelAction: "마우스 휠",
+  wheelFrames: "프레임 건너뛰기",
+  frameJumpSize: "건너뛰기 크기",
 
   // VideoControls
   previous: "이전",

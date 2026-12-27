@@ -19,6 +19,18 @@ interface PlayerSettings {
   equalizer_enabled: boolean;
   subtitle_style: SubtitleStyleSettings;
   keybindings: Record<string, string>;
+  wheel_action: string;
+  wheel_frame_jump: number;
+}
+
+export type WheelAction = "volume" | "frames";
+
+const WHEEL_FRAME_JUMP_MIN = 1;
+const WHEEL_FRAME_JUMP_MAX = 30;
+
+function clampWheelFrameJump(value: number): number {
+  if (!Number.isFinite(value)) return WHEEL_FRAME_JUMP_MIN;
+  return Math.min(WHEEL_FRAME_JUMP_MAX, Math.max(WHEEL_FRAME_JUMP_MIN, Math.round(value)));
 }
 
 interface SubtitleStyleSettings {
@@ -51,6 +63,8 @@ class SettingsStore {
   rememberSelections = $state(true);
   subtitleEncoding = $state("");
   equalizerEnabled = $state(false);
+  wheelAction = $state<WheelAction>("volume");
+  wheelFrameJump = $state(1);
 
   // Subtitle style
   subFont = $state("Segoe UI");
@@ -81,6 +95,8 @@ class SettingsStore {
       this.rememberSelections = s.remember_selections ?? true;
       this.subtitleEncoding = s.subtitle_encoding ?? "";
       this.equalizerEnabled = s.equalizer_enabled ?? false;
+      this.wheelAction = s.wheel_action === "frames" ? "frames" : "volume";
+      this.wheelFrameJump = clampWheelFrameJump(s.wheel_frame_jump ?? 1);
       this.subFont = s.subtitle_style.font;
       this.subSize = s.subtitle_style.size;
       this.subColor = s.subtitle_style.color;
@@ -136,6 +152,8 @@ class SettingsStore {
     this.rememberSelections = true;
     this.subtitleEncoding = "";
     this.equalizerEnabled = false;
+    this.wheelAction = "volume";
+    this.wheelFrameJump = 1;
     keybindings.resetAll();
     this.resetSubStyle();
     this.save();
@@ -154,6 +172,8 @@ class SettingsStore {
       subtitle_encoding: this.subtitleEncoding,
       equalizer_enabled: this.equalizerEnabled,
       keybindings: keybindings.toJSON(),
+      wheel_action: this.wheelAction,
+      wheel_frame_jump: clampWheelFrameJump(this.wheelFrameJump),
       subtitle_style: {
         font: this.subFont, size: this.subSize, color: this.subColor,
         border_color: this.subBorderColor, border_size: this.subBorderSize,

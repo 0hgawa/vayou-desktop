@@ -16,6 +16,7 @@ export default {
   screenshot: "Screenshot",
   screenshotSaved: "Screenshot saved",
   mediaInfo: "Media Info",
+  togglePlaylist: "Show / Hide Playlist",
   settings: "Settings",
   alwaysOnTop: "Always on Top",
   sleepTimer: "Sleep Timer",
@@ -99,6 +100,9 @@ export default {
   equalizer: "Equalizer",
   applyEmbeddedStyles: "Apply Embedded Styles",
   restoreDefaults: "Restore Defaults",
+  wheelAction: "Mouse Wheel",
+  wheelFrames: "Frame Jump",
+  frameJumpSize: "Jump Size",
 
   // VideoControls
   previous: "Previous",

@@ -17,6 +17,7 @@ export default {
   screenshot: "لقطة شاشة",
   screenshotSaved: "تم حفظ لقطة الشاشة",
   mediaInfo: "معلومات الوسائط",
+  togglePlaylist: "إظهار / إخفاء قائمة التشغيل",
   settings: "الإعدادات",
   alwaysOnTop: "دائمًا في المقدمة",
   sleepTimer: "مؤقت النوم",
@@ -100,6 +101,9 @@ export default {
   equalizer: "المعادل الصوتي",
   applyEmbeddedStyles: "تطبيق الأنماط المضمنة",
   restoreDefaults: "استعادة الافتراضيات",
+  wheelAction: "عجلة الفأرة",
+  wheelFrames: "قفز الإطارات",
+  frameJumpSize: "حجم القفزة",
 
   // VideoControls
   previous: "السابق",

@@ -31,6 +31,7 @@
   }
 
   function onMouseDown(e: MouseEvent) {
+    if (e.button !== 0) return;
     seeking = true;
     handleSeek(e, false);
   }

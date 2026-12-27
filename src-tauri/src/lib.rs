@@ -48,6 +48,7 @@ pub fn run() {
             commands::playback::screenshot,
             commands::playback::frame_step,
             commands::playback::frame_back_step,
+            commands::playback::frame_step_n,
             commands::playback::cycle_ab_loop,
             commands::playback::set_ab_loop_a,
             commands::playback::set_ab_loop_b,

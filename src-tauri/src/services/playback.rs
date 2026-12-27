@@ -56,6 +56,25 @@ impl PlaybackService {
         mpv.command(&["frame-back-step"])
     }
 
+    /// Step `count` frames. Positive advances, negative goes back. Zero is a no-op.
+    /// Capped at 30 so a bad caller cannot stall the player on a long loop.
+    pub fn frame_step_n(mpv: &MpvPlayer, count: i32) -> Result<(), MpvError> {
+        let n = count.unsigned_abs().min(30);
+        if n == 0 {
+            return Ok(());
+        }
+        if count > 0 {
+            for _ in 0..n {
+                Self::frame_step(mpv)?;
+            }
+        } else {
+            for _ in 0..n {
+                Self::frame_back_step(mpv)?;
+            }
+        }
+        Ok(())
+    }
+
     /// Cycle A → B → clear. Snapshots time-pos from mpv directly (no frontend
     /// latency). Loop enforcement happens in the event loop — see
     /// `mpv::events::enforce_ab_loop`.
